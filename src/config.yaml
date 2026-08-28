@@ -1,0 +1,28 @@
+data:
+  images_dir: "data/images"
+  masks_dir: "data/masks"
+  img_size: 256
+  num_classes: 5
+  class_names: ["background", "building", "woodland", "water", "road"]
+  class_colors:
+    - [0, 0, 0]        # Background (Black)
+    - [220, 38, 38]    # Building (Red)
+    - [22, 163, 74]    # Woodland (Green)
+    - [37, 99, 235]    # Water (Blue)
+    - [234, 179, 8]    # Road (Yellow)
+
+train:
+  architecture: "Unet"         # Options: Unet, UnetPlusPlus, DeepLabV3Plus, FPN
+  encoder: "resnet34"          # Options: resnet34, resnet50, efficientnet-b0
+  encoder_weights: "imagenet"
+  batch_size: 4
+  epochs: 5
+  lr: 0.0003
+  val_split: 0.2
+  seed: 42
+  device: "cuda"               # Falls back to 'cpu' automatically if CUDA is not available
+
+inference:
+  checkpoint_path: "outputs/checkpoints/best_model.pth"
+  predictions_dir: "outputs/predictions"
+  prompt_classes: ["building", "woodland", "water", "road"]
