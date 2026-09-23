@@ -12,7 +12,7 @@ The repository features a **config-driven AutoML architecture** (`src/config.yam
 
 ---
 
-## 🌟 Key Features & Differentiators
+## Key Features & Differentiators
 
 - **AutoML Config-Driven Design (`src/config.yaml`)**: Seamlessly swap model architectures (`Unet`, `UnetPlusPlus`, `DeepLabV3Plus`), encoder backbones (`resnet34`, `resnet50`, `efficientnet-b0`), loss functions, learning rates, and image dimensions without altering underlying code.
 - **Steerable "Promptable" Inference**: Runtime inference filtering allowing users to request specific target land-cover classes (e.g., highlight only `water` and `building` while zeroing out non-selected classes).
